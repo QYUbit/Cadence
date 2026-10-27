@@ -9,63 +9,139 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalTime
 
-data class EventEditUIState(
-    val id: Int? = null,
+fun defaultStartTime(): LocalTime = LocalTime.of(minOf(LocalTime.now().hour + 1, 23), 0)
+
+data class EventEditFormData(
     val title: String = "",
     val notes: String? = null,
     val color: Color = Color.Gray,
-    val date: LocalDate = LocalDate.now(),
     val isAllDay: Boolean = false,
-    val startTime: LocalTime? = null,
-    val duration: Duration? = Duration.ofMinutes(30),
+    val date: LocalDate = LocalDate.now(),
     val occurrence: Occurrence = Occurrence.FixedDate(LocalDate.now()),
     val rangeStart: LocalDate? = null,
     val rangeEnd: LocalDate? = null,
-    val exceptionInfo: EventExceptionInfo? = null,
-    val originalDate: LocalDate = LocalDate.now(),
-    val isRepeatingSeries: Boolean = false
+    val startTime: LocalTime = defaultStartTime(),
+    val endTime: LocalTime = defaultStartTime().plusHours(1),
+    val duration: Duration? = null
 )
 
-fun Task.Scheduled.toEventEditUIState(targetDate: LocalDate? = null): EventEditUIState {
-    val baseDate = targetDate ?: when (val occ = occurrence) {
-        is Occurrence.FixedDate -> occ.date
-        else -> rangeStart ?: LocalDate.now()
-    }
-    val isRepeating = occurrence !is Occurrence.FixedDate && exceptionInfo == null
-
-    return EventEditUIState(
-        id = id,
-        title = title,
-        notes = notes,
-        color = Color(color),
-        date = baseDate,
-        isAllDay = startTime == null,
-        startTime = startTime,
-        duration = duration ?: Duration.ofMinutes(30),
-        occurrence = occurrence,
-        rangeStart = rangeStart,
-        rangeEnd = rangeEnd,
-        exceptionInfo = exceptionInfo,
-        originalDate = baseDate,
-        isRepeatingSeries = isRepeating
-    )
+data class EventEditValidationErrors(
+    val titleError: String? = null,
+    val timeError: String? = null
+) {
+    val hasErrors: Boolean
+        get() = titleError != null || timeError != null
 }
 
-fun EventEditUIState.toTask(): Task.Scheduled {
-    val resolvedOccurrence = when (occurrence) {
-        is Occurrence.FixedDate -> Occurrence.FixedDate(date)
-        else -> occurrence
+data class EventEditContext(
+    val isEdit: Boolean = false,
+    val taskId: Int? = null,
+    val isScheduled: Boolean = true,
+    val originalDate: LocalDate = LocalDate.now(),
+    val isRepeatingSeries: Boolean = false,
+    val exceptionInfo: EventExceptionInfo? = null
+)
+
+data class EventEditUIState(
+    val form: EventEditFormData = EventEditFormData(),
+    val errors: EventEditValidationErrors = EventEditValidationErrors(),
+    val context: EventEditContext = EventEditContext()
+)
+
+fun Task.toEventEditUIState(targetDate: LocalDate? = null, isScheduledRoute: Boolean = true): EventEditUIState {
+    val baseDate = targetDate ?: when (this) {
+        is Task.Scheduled -> when (val occ = occurrence) {
+            is Occurrence.FixedDate -> occ.date
+            else -> rangeStart ?: LocalDate.now()
+        }
+        is Task.Unscheduled -> targetDate ?: LocalDate.now()
     }
-    return Task.Scheduled(
-        id = id ?: 0,
-        title = title,
-        notes = notes,
-        color = color.toArgb(),
-        duration = duration,
-        occurrence = resolvedOccurrence,
-        rangeStart = rangeStart,
-        rangeEnd = rangeEnd,
-        startTime = if (isAllDay) null else startTime,
-        exceptionInfo = exceptionInfo
-    )
+
+    return when (this) {
+        is Task.Unscheduled -> {
+            EventEditUIState(
+                form = EventEditFormData(
+                    title = title,
+                    notes = notes,
+                    color = Color(color),
+                    duration = duration
+                ),
+                context = EventEditContext(
+                    isEdit = true,
+                    taskId = id,
+                    isScheduled = false,
+                    originalDate = baseDate,
+                    isRepeatingSeries = false
+                )
+            )
+        }
+        is Task.Scheduled -> {
+            val isRepeating = occurrence !is Occurrence.FixedDate && exceptionInfo == null
+            val calculatedStartTime = startTime ?: defaultStartTime()
+            val calculatedEndTime = if (startTime != null && duration != null) {
+                startTime.plus(duration)
+            } else {
+                calculatedStartTime.plusHours(1)
+            }
+
+            EventEditUIState(
+                form = EventEditFormData(
+                    title = title,
+                    notes = notes,
+                    color = Color(color),
+                    isAllDay = startTime == null,
+                    date = baseDate,
+                    occurrence = occurrence,
+                    rangeStart = rangeStart,
+                    rangeEnd = rangeEnd,
+                    startTime = calculatedStartTime,
+                    endTime = calculatedEndTime,
+                    duration = if (startTime == null) duration else null
+                ),
+                context = EventEditContext(
+                    isEdit = true,
+                    taskId = id,
+                    isScheduled = true,
+                    originalDate = baseDate,
+                    isRepeatingSeries = isRepeating,
+                    exceptionInfo = exceptionInfo
+                )
+            )
+        }
+    }
+}
+
+fun EventEditUIState.toTask(): Task {
+    return if (context.isScheduled) {
+        val resolvedOccurrence = when (form.occurrence) {
+            is Occurrence.FixedDate -> Occurrence.FixedDate(form.date)
+            else -> form.occurrence
+        }
+        val calculatedDuration = if (form.isAllDay) {
+            form.duration
+        } else {
+            Duration.between(form.startTime, form.endTime)
+        }
+
+        Task.Scheduled(
+            id = context.taskId ?: 0,
+            title = form.title.trim(),
+            notes = form.notes,
+            color = form.color.toArgb(),
+            duration = calculatedDuration,
+            occurrence = resolvedOccurrence,
+            rangeStart = form.rangeStart,
+            rangeEnd = form.rangeEnd,
+            startTime = if (form.isAllDay) null else form.startTime,
+            exceptionInfo = context.exceptionInfo
+        )
+    } else {
+        Task.Unscheduled(
+            id = context.taskId ?: 0,
+            title = form.title.trim(),
+            notes = form.notes,
+            color = form.color.toArgb(),
+            duration = form.duration
+        )
+    }
 }
