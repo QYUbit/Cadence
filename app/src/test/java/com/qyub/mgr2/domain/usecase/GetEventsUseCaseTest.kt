@@ -183,9 +183,10 @@ class FakeTaskRepository : TaskRepository {
     override suspend fun deleteTask(task: Task) {}
     override suspend fun cancelOccurrence(parentTaskId: Int, originalDate: LocalDate) {}
     override suspend fun deleteTaskSeries(parentTaskId: Int) {}
-    override suspend fun getTaskById(id: Int): Flow<Task> = flowOf()
-    override suspend fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
+    override fun getTaskById(id: Int): Flow<Task> = flowOf()
+    override fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
         return MutableStateFlow(tasksMap[date] ?: emptyList())
     }
     override suspend fun preloadEventsForDate(date: LocalDate) {}
+    override fun getAllTodos(): Flow<List<Task.Unscheduled>> = flowOf(emptyList())
 }

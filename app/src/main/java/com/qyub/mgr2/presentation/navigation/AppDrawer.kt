@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.TaskAlt
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,6 +29,7 @@ data class DrawerItem(
 
 val drawerItems = listOf(
     DrawerItem(Timeline, "Timeline", Icons.Default.Home),
+    DrawerItem(Todos, "Todos", Icons.Default.TaskAlt),
     DrawerItem(Settings, "Settings", Icons.Default.Settings),
 )
 

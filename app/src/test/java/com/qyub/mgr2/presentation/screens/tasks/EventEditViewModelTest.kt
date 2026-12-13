@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event
+package com.qyub.mgr2.presentation.screens.tasks
 
 import androidx.compose.ui.graphics.Color
 import com.qyub.mgr2.domain.model.Occurrence
@@ -186,14 +186,16 @@ class EventEditViewModelTest {
         override suspend fun deleteTask(task: Task) {}
         override suspend fun cancelOccurrence(parentTaskId: Int, originalDate: LocalDate) {}
         override suspend fun deleteTaskSeries(parentTaskId: Int) {}
-        override suspend fun getTaskById(id: Int): Flow<Task> {
+        override fun getTaskById(id: Int): Flow<Task> {
             return tasksById[id]?.let { flowOf(it) } ?: flowOf()
         }
 
-        override suspend fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
+        override fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
             return MutableStateFlow(emptyList())
         }
 
         override suspend fun preloadEventsForDate(date: LocalDate) {}
+
+        override fun getAllTodos(): Flow<List<Task.Unscheduled>> = flowOf(emptyList())
     }
 }

@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event.components
+package com.qyub.mgr2.presentation.screens.tasks.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SaveOptionDialog(
-    onConfirm: (saveIndividuallySelected: Boolean) -> Unit,
+fun DeleteOptionDialog(
+    onConfirm: (deleteIndividuallySelected: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var isSaveIndividually by remember { mutableStateOf(true) }
+    var isDeleteIndividually by remember { mutableStateOf(true) }
 
     BasicAlertDialog(
         onDismissRequest = onDismiss,
@@ -45,22 +45,22 @@ fun SaveOptionDialog(
             tonalElevation = AlertDialogDefaults.TonalElevation,
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Save repeating event")
+                Text("Delete repeating event", style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Row(
                     Modifier.fillMaxWidth()
                         .height(56.dp)
                         .selectable(
-                            selected = isSaveIndividually,
-                            onClick = { isSaveIndividually = true },
+                            selected = isDeleteIndividually,
+                            onClick = { isDeleteIndividually = true },
                             role = Role.RadioButton,
                         )
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
-                        selected = isSaveIndividually,
+                        selected = isDeleteIndividually,
                         onClick = null,
                     )
                     Text(
@@ -74,15 +74,15 @@ fun SaveOptionDialog(
                     Modifier.fillMaxWidth()
                         .height(56.dp)
                         .selectable(
-                            selected = !isSaveIndividually,
-                            onClick = { isSaveIndividually = false },
+                            selected = !isDeleteIndividually,
+                            onClick = { isDeleteIndividually = false },
                             role = Role.RadioButton,
                         )
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
-                        selected = !isSaveIndividually,
+                        selected = !isDeleteIndividually,
                         onClick = null,
                     )
                     Text(
@@ -103,7 +103,7 @@ fun SaveOptionDialog(
                     }
                     TextButton(
                         onClick = {
-                            onConfirm(isSaveIndividually)
+                            onConfirm(isDeleteIndividually)
                         }
                     ) {
                         Text("Confirm")

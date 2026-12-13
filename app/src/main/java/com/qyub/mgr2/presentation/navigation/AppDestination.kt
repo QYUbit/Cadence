@@ -9,16 +9,19 @@ sealed interface AppDestination
 data object Timeline : AppDestination
 
 @Serializable
+data object Todos : AppDestination
+
+@Serializable
 data object Settings : AppDestination
 
 @Serializable
 data class EventEdit(
     val eventId: Int?,
-    val occurrenceDate: String? = null
+    val occurrenceDate: String? = null,
+    val isScheduled: Boolean = true
 ) : AppDestination
 
 fun AppDestination.showDrawer(): Boolean = when(this) {
-    is Timeline -> true
-    is Settings -> true
-    else -> false
+    is EventEdit -> false
+    else -> true
 }

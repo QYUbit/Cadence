@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event.components
+package com.qyub.mgr2.presentation.screens.tasks.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

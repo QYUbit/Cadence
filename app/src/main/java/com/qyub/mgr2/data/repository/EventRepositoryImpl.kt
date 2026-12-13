@@ -59,11 +59,11 @@ class TaskRepositoryImpl @Inject constructor(
         taskDao.deleteSeries(parentTaskId)
     }
 
-    override suspend fun getTaskById(id: Int): Flow<Task> {
+    override fun getTaskById(id: Int): Flow<Task> {
         return taskDao.getEventById(id).map { it.toDomain() }
     }
 
-    override suspend fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
+    override fun getEventsForDate(date: LocalDate): Flow<List<Task>> {
         return eventCache.getOrPut(date) {
             taskDao.getEventsForDate(date.toEpochDay()).map { events ->
                 events.map { item ->
@@ -82,5 +82,11 @@ class TaskRepositoryImpl @Inject constructor(
                 }
             }
         )
+    }
+
+    override fun getAllTodos(): Flow<List<Task.Unscheduled>> {
+        return taskDao.getAllTodos().map { entities ->
+            entities.map { it.toDomain() as Task.Unscheduled }
+        }
     }
 }

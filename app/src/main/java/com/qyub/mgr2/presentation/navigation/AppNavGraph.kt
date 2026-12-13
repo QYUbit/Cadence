@@ -14,8 +14,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
-import com.qyub.mgr2.presentation.screens.event.EventEditScreen
+import com.qyub.mgr2.presentation.screens.tasks.EventEditScreen
 import com.qyub.mgr2.presentation.screens.timeline.TimelineScreen
+import com.qyub.mgr2.presentation.screens.todos.TodosScreen
 import kotlinx.coroutines.launch
 
 // TODO Cleaner Transitions (especially for event edit screen)
@@ -54,8 +55,16 @@ fun AppNavGraph() {
                         is Timeline -> NavEntry(key) {
                             TimelineScreen(
                                 onOpenMenu = { scope.launch { drawerState.open() } },
-                                onEventCreate = { date -> scope.launch { backStack.add(EventEdit(null, date.toString())) } },
+                                onEventCreate = { date -> scope.launch { backStack.add(EventEdit(null, date.toString(), isScheduled = true)) } },
                                 onEventEdit = { id, date -> scope.launch { backStack.add(EventEdit(id, date.toString())) } }
+                            )
+                        }
+
+                        is Todos -> NavEntry(key) {
+                            TodosScreen(
+                                onOpenMenu = { scope.launch { drawerState.open() } },
+                                onTodoCreate = { scope.launch { backStack.add(EventEdit(null, null, false)) } },
+                                onTodoEdit = { id -> scope.launch { backStack.add(EventEdit(id, null, false)) } }
                             )
                         }
 
@@ -67,6 +76,7 @@ fun AppNavGraph() {
                             EventEditScreen(
                                 eventId = key.eventId,
                                 occurrenceDate = key.occurrenceDate,
+                                isScheduled = key.isScheduled,
                                 onBack = { backStack.removeLastOrNull() }
                             )
                         }

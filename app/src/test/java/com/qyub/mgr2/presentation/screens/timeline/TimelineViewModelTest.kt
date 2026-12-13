@@ -216,7 +216,8 @@ class FakeViewModelTaskRepository : TaskRepository {
     override suspend fun deleteTaskSeries(parentTaskId: Int) {
         deletedSeriesIds.add(parentTaskId)
     }
-    override suspend fun getTaskById(id: Int): Flow<Task> = flowOf()
-    override suspend fun getEventsForDate(date: LocalDate): Flow<List<Task>> = MutableStateFlow(emptyList())
+    override fun getTaskById(id: Int): Flow<Task> = flowOf()
+    override fun getEventsForDate(date: LocalDate): Flow<List<Task>> = MutableStateFlow(emptyList())
     override suspend fun preloadEventsForDate(date: LocalDate) {}
+    override fun getAllTodos(): Flow<List<Task.Unscheduled>> = flowOf(emptyList())
 }

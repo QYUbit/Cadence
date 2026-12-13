@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qyub.mgr2.presentation.screens.timeline.components.CalendarNavigator
-import com.qyub.mgr2.presentation.screens.timeline.components.EventSheet
+import com.qyub.mgr2.presentation.components.TaskSheet
 import com.qyub.mgr2.presentation.screens.timeline.components.TimelinePager
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -111,7 +111,7 @@ fun TimelineScreen(
         }
 
         if (uiState.inspectedEvent != null) {
-            EventSheet(
+            TaskSheet(
                 event = uiState.inspectedEvent!!,
                 onDismiss = {
                     viewModel.setInspectedEvent(null)

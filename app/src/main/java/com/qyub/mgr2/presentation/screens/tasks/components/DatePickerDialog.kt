@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event.components
+package com.qyub.mgr2.presentation.screens.tasks.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding

@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event.components
+package com.qyub.mgr2.presentation.screens.tasks.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,11 +30,11 @@ import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DeleteOptionDialog(
-    onConfirm: (deleteIndividuallySelected: Boolean) -> Unit,
+fun SaveOptionDialog(
+    onConfirm: (saveIndividuallySelected: Boolean) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var isDeleteIndividually by remember { mutableStateOf(true) }
+    var isSaveIndividually by remember { mutableStateOf(true) }
 
     BasicAlertDialog(
         onDismissRequest = onDismiss,
@@ -45,22 +45,22 @@ fun DeleteOptionDialog(
             tonalElevation = AlertDialogDefaults.TonalElevation,
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
-                Text("Delete repeating event", style = MaterialTheme.typography.titleMedium)
+                Text("Save repeating event")
                 Spacer(modifier = Modifier.height(24.dp))
 
                 Row(
                     Modifier.fillMaxWidth()
                         .height(56.dp)
                         .selectable(
-                            selected = isDeleteIndividually,
-                            onClick = { isDeleteIndividually = true },
+                            selected = isSaveIndividually,
+                            onClick = { isSaveIndividually = true },
                             role = Role.RadioButton,
                         )
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
-                        selected = isDeleteIndividually,
+                        selected = isSaveIndividually,
                         onClick = null,
                     )
                     Text(
@@ -74,15 +74,15 @@ fun DeleteOptionDialog(
                     Modifier.fillMaxWidth()
                         .height(56.dp)
                         .selectable(
-                            selected = !isDeleteIndividually,
-                            onClick = { isDeleteIndividually = false },
+                            selected = !isSaveIndividually,
+                            onClick = { isSaveIndividually = false },
                             role = Role.RadioButton,
                         )
                         .padding(horizontal = 16.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     RadioButton(
-                        selected = !isDeleteIndividually,
+                        selected = !isSaveIndividually,
                         onClick = null,
                     )
                     Text(
@@ -103,7 +103,7 @@ fun DeleteOptionDialog(
                     }
                     TextButton(
                         onClick = {
-                            onConfirm(isDeleteIndividually)
+                            onConfirm(isSaveIndividually)
                         }
                     ) {
                         Text("Confirm")

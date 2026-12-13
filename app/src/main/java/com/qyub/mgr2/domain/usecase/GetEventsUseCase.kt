@@ -12,7 +12,7 @@ import javax.inject.Inject
 class GetEventsUseCase @Inject constructor(
     private val taskRepository: TaskRepository
 ) {
-    suspend operator fun invoke(day: LocalDate): Flow<List<Task.Scheduled>> {
+    operator fun invoke(day: LocalDate): Flow<List<Task.Scheduled>> {
         val eventsFlow = taskRepository.getEventsForDate(day)
 
         return eventsFlow.map { tasks ->

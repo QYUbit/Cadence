@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event
+package com.qyub.mgr2.presentation.screens.tasks
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb

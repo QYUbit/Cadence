@@ -1,4 +1,4 @@
-package com.qyub.mgr2.presentation.screens.event
+package com.qyub.mgr2.presentation.screens.tasks
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,20 +22,20 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.qyub.mgr2.domain.model.Occurrence
-import com.qyub.mgr2.presentation.screens.event.components.ColorPickerDialog
-import com.qyub.mgr2.presentation.screens.event.components.DatePickerDialog
-import com.qyub.mgr2.presentation.screens.event.components.MonthDatePickerDialog
-import com.qyub.mgr2.presentation.screens.event.components.SaveOptionDialog
-import com.qyub.mgr2.presentation.screens.event.components.TimePickerDialog
-import com.qyub.mgr2.presentation.screens.event.components.WeekdaySelection
-import com.qyub.mgr2.presentation.screens.event.components.YearDatePickerDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.ColorPickerDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.DatePickerDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.MonthDatePickerDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.SaveOptionDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.TimePickerDialog
+import com.qyub.mgr2.presentation.screens.tasks.components.WeekdaySelection
+import com.qyub.mgr2.presentation.screens.tasks.components.YearDatePickerDialog
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.MonthDay
 import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -298,7 +298,7 @@ fun EventEditScreen(
                             }
                             is Occurrence.Yearly -> {
                                 OutlinedTextField(
-                                    value = "${occ.yearDate.month} ${occ.yearDate.dayOfMonth} every year",
+                                    value = "${occ.yearDate.month.name.lowercase(Locale.ROOT).replaceFirstChar { it.uppercase() }} ${occ.yearDate.dayOfMonth} every year",
                                     onValueChange = {},
                                     modifier = Modifier
                                         .fillMaxWidth()

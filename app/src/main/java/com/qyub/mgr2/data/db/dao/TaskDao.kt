@@ -23,6 +23,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE fixedDate = :date OR originalDate = :date OR (occurrenceType <> 'FixedDate' AND occurrenceType IS NOT NULL AND exceptionParentId IS NULL)")
     fun getEventsForDate(date: Long): Flow<List<TaskEntity>>
 
+    @Query("SELECT * FROM tasks WHERE occurrenceType IS NULL")
+    fun getAllTodos(): Flow<List<TaskEntity>>
+
     @Query("DELETE FROM tasks WHERE id = :parentId OR exceptionParentId = :parentId")
     suspend fun deleteSeries(parentId: Int)
 }
