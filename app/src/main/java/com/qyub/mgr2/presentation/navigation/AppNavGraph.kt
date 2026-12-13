@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.ui.NavDisplay
+import com.qyub.mgr2.presentation.screens.settings.SettingsScreen
 import com.qyub.mgr2.presentation.screens.tasks.EventEditScreen
 import com.qyub.mgr2.presentation.screens.timeline.TimelineScreen
 import com.qyub.mgr2.presentation.screens.todos.TodosScreen
@@ -69,7 +70,9 @@ fun AppNavGraph() {
                         }
 
                         is Settings -> NavEntry(key) {
-
+                            SettingsScreen(
+                                onOpenMenu = { scope.launch { drawerState.open() } }
+                            )
                         }
 
                         is EventEdit -> NavEntry(key) {

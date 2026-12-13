@@ -28,4 +28,13 @@ interface TaskDao {
 
     @Query("DELETE FROM tasks WHERE id = :parentId OR exceptionParentId = :parentId")
     suspend fun deleteSeries(parentId: Int)
+
+    @Query("SELECT * FROM tasks")
+    suspend fun getAllTasks(): List<TaskEntity>
+
+    @Query("DELETE FROM tasks")
+    suspend fun deleteAllTasks()
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(tasks: List<TaskEntity>)
 }

@@ -5,6 +5,7 @@ import androidx.room.PrimaryKey
 import com.qyub.mgr2.domain.model.EventExceptionInfo
 import com.qyub.mgr2.domain.model.Occurrence
 import com.qyub.mgr2.domain.model.Task
+import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -12,6 +13,7 @@ import java.time.LocalTime
 import java.time.MonthDay
 
 @Entity(tableName = "tasks")
+@Serializable
 data class TaskEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
 

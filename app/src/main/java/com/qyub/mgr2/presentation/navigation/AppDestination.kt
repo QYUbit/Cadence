@@ -1,9 +1,10 @@
 package com.qyub.mgr2.presentation.navigation
 
 import kotlinx.serialization.Serializable
+import java.io.Serializable as JavaSerializable
 
 @Serializable
-sealed interface AppDestination
+sealed interface AppDestination : JavaSerializable
 
 @Serializable
 data object Timeline : AppDestination
